@@ -1,0 +1,35 @@
+version: 2
+
+updates:
+  # Actions used in .github/workflows/, all bumps in one PR.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # npm packages; minor and patch updates share one PR.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    groups:
+      # A package joins the first group it matches, so the families come first.
+      # react and react-dom must be on the exact same version.
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
